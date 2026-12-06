@@ -8,6 +8,7 @@
 #   sigmaos-uninstall orphans        List orphaned dependencies
 #   sigmaos-uninstall autoremove     Remove orphans (--yes required)
 #   sigmaos-uninstall search QUERY   Find installed packages matching QUERY
+#   sigmaos-uninstall list [QUERY]   List installed packages
 #   -h, --help                       Show this help
 #
 # Exit code: 0 ok, 1 usage, 2 no package manager.
@@ -26,18 +27,21 @@ Usage: $PROG [--yes] <command> [args]
   orphans          List orphaned packages (nothing depends on them)
   autoremove       Remove orphans (--yes required)
   search QUERY     Search installed packages
+  list [QUERY]     List installed packages
   -h, --help       Show this help
 EOF
 }
 
 pick_pm() {
     if [[ "$PM" != auto ]]; then echo "$PM"; return; fi
-    if command -v pacman >/dev/null 2>&1; then echo pacman
-    elif command -v pamac >/dev/null 2>&1; then echo pamac
+    # Verify the backend actually answers — wrapper PMs (sigpkg) may exist
+    # on PATH while their ALPM backend is absent.
+    if command -v pacman >/dev/null 2>&1 && pacman -Q 2>/dev/null | grep -q .; then echo pacman
+    elif command -v pamac >/dev/null 2>&1 && pamac list --installed 2>/dev/null | grep -q .; then echo pamac
     else return 2; fi
 }
 
-have_pm() { pick_pm >/dev/null 2>&1 || { echo "$PROG: no pacman/pamac found" >&2; return 2; }; }
+have_pm() { pick_pm >/dev/null 2>&1 || { echo "$PROG: no working pacman/pamac backend found" >&2; return 2; }; }
 
 need_yes() { (( ASSUME_YES )) || { echo "$PROG: re-run with --yes to execute" >&2; return 1; }; }
 
@@ -88,6 +92,18 @@ cmd_search() {
     else pamac list --installed 2>/dev/null | grep -i "$q"; fi
 }
 
+cmd_list() {
+    have_pm || return 2
+    local q="${1:-}"
+    local pm; pm=$(pick_pm)
+    if [[ "$pm" == pacman ]]; then
+        if [[ -n "$q" ]]; then pacman -Qs "$q" 2>/dev/null | grep '^local/' | awk '{print $2}' | sort
+        else pacman -Q 2>/dev/null | sort; fi
+    else
+        pamac list --installed 2>/dev/null | grep -i "${q:-.}" | head -50
+    fi
+}
+
 while [[ "${1:-}" == --* ]]; do
     case "$1" in --yes) ASSUME_YES=1; shift;; -h|--help) usage; exit 0;; *) break;; esac
 done
@@ -97,6 +113,7 @@ case "${1:-}" in
     orphans)    cmd_orphans ;;
     autoremove) need_yes && cmd_autoremove ;;
     search)     shift; cmd_search "$@" ;;
+    list|ls)    shift; cmd_list "$@" ;;
     -h|--help|help) usage; exit 0 ;;
     *)          cmd_remove "$@" ;;
 esac
