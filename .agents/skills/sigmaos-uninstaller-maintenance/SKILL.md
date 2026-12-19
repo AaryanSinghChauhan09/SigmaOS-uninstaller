@@ -1,6 +1,6 @@
 ---
 name: sigmaos-uninstaller-maintenance
-description: Maintain SigmaOS-uninstaller (sigmaos): Package removal helper — preview, orphans, autoremove, search.
+description: "Maintain SigmaOS-uninstaller (sigmaos): Package removal helper — preview, orphans, autoremove, search."
 ---
 
 # SigmaOS-uninstaller Maintenance & Parity Skill
