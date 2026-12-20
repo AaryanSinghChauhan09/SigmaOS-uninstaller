@@ -54,6 +54,13 @@ Architectural and reliability patterns inspired by mature open-source components
 
 - [ ] Add AAA + FIRST unit and failure-path tests so working state advances to `Implemented & Tested`.
 
+### 4.1a Debian-Edition Readiness
+
+- [ ] On Debian targets removal must go through dpkg/apt (`apt purge`,
+      `apt autoremove`) — never hand-delete files owned by packages.
+- [ ] `--dry-run` default; require explicit confirmation; refuse to run
+      against the live/installer environment.
+
 ### 4.2 Architecture & Feature Roadmap (Package Management, Build Systems & ISO/Installer)
 
 1. Implement atomic, lockfile-guarded transactions with pre/post-transaction hooks and rollback snapshots (pacman/Nix pattern).
