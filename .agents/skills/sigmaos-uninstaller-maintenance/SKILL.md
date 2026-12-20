@@ -45,8 +45,12 @@ Use this skill whenever modifying `SigmaOS-uninstaller` code, tests, manifests, 
 ### 3.2 Component-Specific Rules
 
 ### Component-Specific Rules
-<Add domain-specific rules for this component's area of operation.>
-
+- On Debian targets removal must go through dpkg/apt (`apt purge`,
+  `apt autoremove`, config purge) — never hand-delete package-owned files.
+- `--dry-run` lists what would be removed; destructive runs need explicit
+  confirmation and must refuse the live/installer environment.
+- Protect user data: refuse to remove `/home` contents unless explicitly
+  requested and confirmed.
 
 ### 3.3 Build & Test Commands
 
