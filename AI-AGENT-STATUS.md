@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-uninstaller
 - **Description:** Package removal helper — preview, orphans, autoremove, search.
-- **Implementation:** Shell tool(s): sigmaos-uninstall
+- **Implementation:** shell tool(s): `sigmaos-uninstall`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: regenerate agent skill with installer/debian domain rules (2026-12-20)
