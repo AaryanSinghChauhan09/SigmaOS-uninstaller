@@ -24,6 +24,18 @@ Exit code: 0 ok, 1 usage, 2 no package manager.
 
 bash -n clean; live-verified commands
 
+## Quick start
+
+```sh
+./sigmaos-uninstall --help
+./sigmaos-uninstall --dry-run   # safe preview where supported
+```
+
+## What's next
+
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh
