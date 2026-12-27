@@ -2,7 +2,7 @@
 
 - **Description:** Package removal helper — preview, orphans, autoremove, search.
 - **Kind:** system_tool
-- **Language:** Shell · **Maturity:** Stable
+- **Language:** shell · **Maturity:** Stable
 - **Implementation:** shell tool(s): `sigmaos-uninstall`
 - **Tests:** `tests/` present
 - **Provides:** `package-manager`
