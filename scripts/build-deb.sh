@@ -71,7 +71,7 @@ Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
 Description: Package removal helper — preview, orphans, autoremove, search.
- Package removal helper — preview, orphans, autoremove, search.
+ SigmaOS component: Package removal helper — preview, orphans, autoremove, search.
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
