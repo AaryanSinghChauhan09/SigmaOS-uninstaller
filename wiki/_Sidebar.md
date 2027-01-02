@@ -1,6 +1,7 @@
 ## SigmaOS-uninstaller
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-uninstaller — Development Plan
 - [uninstaller_Wiki](uninstaller_Wiki.md) — SigmaOS-uninstaller Component Wiki
 
 ## Fleet
