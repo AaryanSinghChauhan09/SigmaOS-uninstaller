@@ -1,0 +1,1 @@
+**SigmaOS-uninstaller** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-uninstaller) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-uninstaller/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
